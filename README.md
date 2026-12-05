@@ -10,7 +10,7 @@ or browser. Chat history is stored locally, and you choose which model provider 
 
 ## Run this fork
 
-The Duskcode desktop and browser workbenches share projects and conversations with the terminal client.
+The native desktop app, the browser workbench and the terminal client share Duskcode projects and conversations.
 
 ```sh
 git clone https://github.com/fuad00/dusk_code.git
@@ -22,7 +22,7 @@ cargo +1.99.1 run --locked -p dusk_terminal -- --web     # browser
 Install the Rust toolchain with `rustup toolchain install 1.99.1` if needed. On Linux, building the desktop window also requires WebKitGTK 4.1 (`libwebkit2gtk-4.1-dev` on Ubuntu). See the [web client guide](docs/web.md) for the sign-in flow and additional Dusk tools.
 
 <p align="center">
-  <img src="docs/screenshots/duskcode-workbench.png" alt="The Duskcode workbench showing a Dusk conversation and a Markdown file preview" width="900">
+  <img src="docs/screenshots/desktop.png" alt="The Duskcode desktop app showing a project chat and its task list" width="900">
 </p>
 
 - **One core, thin clients.** The desktop window, the terminal client and the web client
@@ -37,8 +37,8 @@ Install the Rust toolchain with `rustup toolchain install 1.99.1` if needed. On 
 
 | Desktop | Terminal | Web |
 | --- | --- | --- |
-| <img src="docs/screenshots/duskcode-workbench.png" alt="The Duskcode desktop workbench" width="290"> | <img src="docs/screenshots/terminal.png" alt="The terminal client: the rail, the steps of a turn and the answer" width="290"> | <img src="docs/screenshots/duskcode-workbench.png" alt="The shared browser workbench" width="290"> |
-| `duskcode-gui`: chats and projects, a file viewer and editor, a terminal panel, and workspace navigation. Use `--native` for GPUI plugin, subagent and arbiter windows. macOS and Linux. | `duskcode`: full screen in any terminal, 24-bit colour, keyboard and mouse. Runs on a server over SSH. | `duskcode --web`: the same chats in a browser, served by the core. `--global` opens it to other devices on your network. |
+| <img src="docs/screenshots/desktop.png" alt="The native Duskcode desktop workspace" width="290"> | <img src="docs/screenshots/terminal.png" alt="The terminal client: the rail, the steps of a turn and the answer" width="290"> | <img src="docs/screenshots/duskcode-workbench.png" alt="The shared browser workbench" width="290"> |
+| `duskcode-gui` opens the native workspace with chats, projects, a terminal panel and dedicated subagent and arbiter windows. `--workbench` opens the web workbench in a desktop window. macOS and Linux. | `duskcode`: full screen in any terminal, 24-bit colour, keyboard and mouse. Runs on a server over SSH. | `duskcode --web`: the same chats in a browser, served by the core. `--global` opens it to other devices on your network. |
 
 ## Connect a model
 
