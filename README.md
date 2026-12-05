@@ -10,12 +10,13 @@ or browser. Chat history is stored locally, and you choose which model provider 
 
 ## Run this fork
 
-The native desktop app, the browser workbench and the terminal client share Duskcode projects and conversations.
+The native desktop app, the Leptos browser client and the terminal client share Duskcode projects and conversations.
 
 ```sh
 git clone https://github.com/fuad00/dusk_code.git
 cd dusk_code
 cargo +1.99.1 run --locked -p dusk_desktop     # desktop
+RUSTUP_TOOLCHAIN=1.99.1 scripts/build-web.sh              # build the browser client
 cargo +1.99.1 run --locked -p dusk_terminal -- --web     # browser
 ```
 
@@ -37,7 +38,7 @@ Install the Rust toolchain with `rustup toolchain install 1.99.1` if needed. On 
 
 | Desktop | Terminal | Web |
 | --- | --- | --- |
-| <img src="docs/screenshots/desktop.png" alt="The native Duskcode desktop workspace" width="290"> | <img src="docs/screenshots/terminal.png" alt="The terminal client: the rail, the steps of a turn and the answer" width="290"> | <img src="docs/screenshots/duskcode-workbench.png" alt="The shared browser workbench" width="290"> |
+| <img src="docs/screenshots/desktop.png" alt="The native Duskcode desktop workspace" width="290"> | <img src="docs/screenshots/terminal.png" alt="The terminal client: the rail, the steps of a turn and the answer" width="290"> | <img src="docs/screenshots/web.png" alt="The Duskcode browser client" width="290"> |
 | `duskcode-gui` opens the native **Default** workspace with chats, projects, a terminal panel and dedicated subagent and arbiter windows. Select **Compact** under **Settings → Appearance → Interface** and reopen the app for the desktop workbench. `--native` and `--workbench` override the choice for one launch. macOS and Linux. | `duskcode`: full screen in any terminal, 24-bit colour, keyboard and mouse. Runs on a server over SSH. | `duskcode --web`: the same chats in a browser, served by the core. `--global` opens it to other devices on your network. |
 
 ## Connect a model
@@ -136,7 +137,7 @@ uncommitted or untracked files.
 | `projects/protocol` | Requests, responses, events and status every client shares |
 | `projects/core` | All logic and state: providers, runtime, tools, agents, config |
 | `projects/server` | The way into the core from outside its process: the web server today |
-| `projects/clients/terminal`, `desktop`, `browser` | What a person sees: they draw and call the core; the shared workbench is plain JavaScript, and the additional Dusk workspace tools at `/dusk/` use Leptos and WebAssembly |
+| `projects/clients/terminal`, `desktop`, `browser` | What a person sees: they draw and call the core; the browser uses Leptos and WebAssembly, and the optional Compact desktop window embeds its own workbench |
 | `projects/evals` | Tasks that measure the engine, and their runner |
 | `resources/` | Shipped modes, agents, skills, plugins and prompts |
 
@@ -170,7 +171,7 @@ Report a vulnerability as [SECURITY.md](SECURITY.md) says.
 | `~/.config/duskcode/config.yml` | Providers, model, limits, tools, agents, skills, MCP servers, logging |
 | `~/.config/duskcode/rules/` | Agents, skills, modes, prompts, plugins and memory, as Markdown |
 | `~/.config/duskcode/session/` | The chat database and artifacts |
-| `~/.config/duskcode/freehand-ui.sqlite3` | Duskcode drafts and window preferences |
+| `~/.config/duskcode/freehand-ui.sqlite3` | Compact desktop drafts and window preferences |
 | `~/.config/duskcode/logs/` | Logs; `logging.enabled: false` switches them off |
 | `~/Documents/duskcode/` | Chat workspaces; `projects/` holds project memory |
 | `~/.local/share/duskcode/` | The installed program and its resources |
@@ -178,7 +179,7 @@ Report a vulnerability as [SECURITY.md](SECURITY.md) says.
 ## Build from source
 
 ```sh
-RUSTUP_TOOLCHAIN=1.99.1 scripts/build-web.sh  # optional additional Dusk tools at /dusk/
+RUSTUP_TOOLCHAIN=1.99.1 scripts/build-web.sh  # browser client embedded by the next build
 cargo +1.99.1 build --release --locked -p dusk_terminal -p dusk_desktop
 ```
 
